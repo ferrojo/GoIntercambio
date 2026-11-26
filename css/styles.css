@@ -11,7 +11,8 @@ h2 { font-size: 1.5rem; margin: 2.5rem 0 .25rem; }
 .intro { margin: 0 0 1.75rem; max-width: 60ch; }
 label { display: block; font-weight: 600; margin: 1.25rem 0 .35rem; }
 .ayuda { font-weight: 400; color: #4C6358; font-size: .875rem; }
-textarea, input { width: 100%; padding: .65rem .75rem; font: inherit; color: inherit; background: var(--papel); border: 1px solid var(--linea); border-radius: 6px; }
+textarea, input { width: 100%; padding: .65rem .75rem; font: inherit; font-size: 1rem; color: inherit; background: var(--papel); border: 1px solid var(--linea); border-radius: 6px; }
+input[type="date"] { appearance: none; -webkit-appearance: none; font-size: 1rem; min-height: 2.6rem; }
 textarea:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--arandano); outline-offset: 2px; }
 .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 30rem) { .fila-2 { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
