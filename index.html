@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteo de intercambio navideño</title>
+  <meta name="description" content="Tu resultado privado del intercambio navideño.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Intercambio navideño 🎁">
+  <meta property="og:description" content="Abre tu link privado para ver a quién le regalas.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <p id="aviso" class="aviso" hidden>Abriste el archivo directamente, así que los links generados solo funcionarán en esta computadora. Para compartirlos, publica el sitio (por ejemplo en Vercel) o sírvelo con Live Server.</p>
+
+  <main id="vista-org">
+    <h1>Sorteo de intercambio</h1>
+    <p class="intro">Escribe los nombres, sortea y manda a cada persona su link privado. Nadie ve a quién le toca a los demás.</p>
+
+    <form id="form" novalidate>
+      <label for="nombres">Participantes <span class="ayuda">uno por línea, mínimo 3</span></label>
+      <textarea id="nombres" rows="6" placeholder="Ana&#10;Luis&#10;Marta&#10;Pedro"></textarea>
+
+      <label for="excl">No pueden tocarse <span class="ayuda">opcional. "Ana = Luis" en ambos sentidos, "Ana -> Luis" solo en uno</span></label>
+      <textarea id="excl" rows="3" placeholder="Ana = Luis"></textarea>
+
+      <div class="fila-2">
+        <div><label for="presupuesto">Presupuesto</label><input id="presupuesto" type="text" placeholder="$300"></div>
+        <div><label for="fecha">Fecha del intercambio</label><input id="fecha" type="date"></div>
+      </div>
+
+      <button type="submit" class="primario">Sortear</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section id="resultados" hidden>
+      <h2>Links listos</h2>
+      <p class="intro">Manda cada link a su dueño. Aquí no se muestra el resultado de nadie.</p>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+
+  <main id="vista-res" hidden>
+    <h1 id="saludo"></h1>
+    <p id="msg-res" class="intro"></p>
+    <button id="revelar" class="primario" type="button">Ver a quién le regalo</button>
+    <div id="etiqueta" class="etiqueta" hidden>
+      <p class="etiqueta-pre">Le regalas a</p>
+      <p id="a-quien" class="etiqueta-nombre"></p>
+      <p id="detalles" class="etiqueta-det"></p>
+    </div>
+  </main>
+
+  <script src="js/sorteo.js"></script>
+  <script src="js/cifrado.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
