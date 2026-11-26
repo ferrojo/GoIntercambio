@@ -20,18 +20,35 @@
 
   function fila(nombre, url) {
     const li = document.createElement('li');
-    const n = document.createElement('span'); n.className = 'nombre'; n.textContent = nombre;
+
+    const n = document.createElement('span');
+    n.className = 'nombre';
+    n.textContent = nombre;
+
     const msg = `Hola ${nombre} 🎁 Ya salió el sorteo del intercambio navideño. Abre tu link privado para ver a quién le regalas (no lo compartas): ${url}`;
+
     const wa = document.createElement('a');
-    wa.className = 'btn'; wa.target = '_blank'; wa.rel = 'noopener';
-    wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg); wa.textContent = 'Enviar por WhatsApp';
-    const cp = document.createElement('button'); cp.type = 'button'; cp.textContent = 'Copiar link';
+    wa.className = 'btn btn-wa';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    wa.textContent = '📲 WhatsApp';
+
+    const cp = document.createElement('button');
+    cp.type = 'button';
+    cp.className = 'btn btn-cp';
+    cp.textContent = '🔗 Copiar link';
     cp.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(url); cp.textContent = 'Link copiado'; }
-      catch { cp.textContent = 'No se pudo copiar'; }
-      setTimeout(() => (cp.textContent = 'Copiar link'), 2000);
+      try { await navigator.clipboard.writeText(url); cp.textContent = '✅ Copiado'; }
+      catch { cp.textContent = '✗ No se pudo'; }
+      setTimeout(() => { cp.textContent = '🔗 Copiar link'; }, 2000);
     });
-    li.append(n, wa, cp);
+
+    const acciones = document.createElement('div');
+    acciones.className = 'btn-acciones';
+    acciones.append(wa, cp);
+
+    li.append(n, acciones);
     return li;
   }
 
